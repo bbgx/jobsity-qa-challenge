@@ -1,7 +1,7 @@
 {
   "name": "exercise1",
   "version": "1.0.0",
-  "description": "",
+  "description": "End to end test automation suite for ZeroBank, covering authentication, account management, transfers, bill payments, and foreign currency operations across multiple browsers",
   "main": "index.js",
   "scripts": {
     "test": "playwright test",

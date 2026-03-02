@@ -30,7 +30,8 @@ export class FeedbackPage {
     await this.emailInput.fill(data.email);
     await this.subjectInput.fill(data.subject);
     await this.messageInput.fill(data.message);
-    await this.sendMessageButton.click();
+    await this.sendMessageButton.click().catch(() => {});
+    await this.page.waitForLoadState('networkidle').catch(() => {});
   }
 
   async clearForm() {

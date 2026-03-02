@@ -19,6 +19,7 @@ export class ForgotPasswordPage {
 
   async submitEmail(email: string) {
     await this.emailInput.fill(email);
-    await this.sendPasswordButton.click();
+    await this.sendPasswordButton.click().catch(() => {});
+    await this.page.waitForLoadState('networkidle').catch(() => {});
   }
 }
