@@ -27,7 +27,7 @@ export class LoginPage {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
     await this.signinButton.click().catch(() => {});
-    await this.page.waitForTimeout(500);
+    await this.page.waitForLoadState('domcontentloaded').catch(() => {});
   }
 
   async clickForgotPassword() {
