@@ -1,0 +1,44 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e1]:
+  - generic [ref=e2]:
+    - link "Zero Bank" [ref=e6]:
+      - /url: /index.html
+    - generic [ref=e10]:
+      - heading "Log in to ZeroBank" [level=3] [ref=e12]
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - generic [ref=e15]:
+            - generic [ref=e16] [cursor=pointer]: Login
+            - generic [ref=e17]:
+              - textbox "Login" [active] [ref=e18]
+              - generic [ref=e19]: 
+          - generic [ref=e20]:
+            - generic [ref=e21] [cursor=pointer]: Password
+            - textbox "Password" [ref=e23]
+          - generic [ref=e24]:
+            - generic [ref=e25] [cursor=pointer]: Keep me signed in
+            - checkbox "Keep me signed in" [ref=e27] [cursor=pointer]
+        - button "Sign in" [ref=e29] [cursor=pointer]
+      - link "Forgot your password ?" [ref=e30]:
+        - /url: /forgot-password.html
+  - generic [ref=e34]:
+    - generic [ref=e35]:
+      - list [ref=e37]:
+        - listitem [ref=e38]: Download WebInspect
+      - list [ref=e40]:
+        - listitem [ref=e41]: Terms of Use
+      - list [ref=e43]:
+        - listitem [ref=e44]: Contact Micro Focus
+        - listitem [ref=e45]: Privacy Statement
+    - generic [ref=e47]:
+      - text: The Free Online Bank Web site is published by Micro Focus Fortify for the sole purpose of demonstrating the functionality and effectiveness of Micro Focus Fortify’s WebInspect products in detecting and reporting Web application vulnerabilities. This site is not a real banking site and any similarities to third party products and/or Web sites are purely coincidental. This site is provided "as is" without warranty of any kind, either express or implied. Micro Focus Fortify does not assume any risk in relation to your use of this Web site. Use of this Web site indicates that you have read and agree to Micro Focus Fortify’s Terms of Use found at
+      - link "https://www.microfocus.com/about/legal/#privacy" [ref=e48]:
+        - /url: https://www.microfocus.com/about/legal/#privacy
+      - text: and Micro Focus Fortify’s Online Privacy Statement found at
+      - link "https://www.microfocus.com/about/legal/#privacy" [ref=e49]:
+        - /url: https://www.microfocus.com/about/legal/#privacy
+      - text: .
+      - text: Copyright © 2012-2018, Micro Focus Development Company. All rights reserved.
+```

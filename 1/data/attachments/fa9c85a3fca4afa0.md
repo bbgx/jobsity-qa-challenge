@@ -1,0 +1,127 @@
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - link "Zero Bank" [ref=e6] [cursor=pointer]:
+        - /url: /index.html
+      - list [ref=e7]:
+        - listitem [ref=e8]:
+          - textbox "Search" [ref=e10]
+        - listitem [ref=e11]:
+          - generic [ref=e12]:
+            - generic [ref=e13]: 
+            - text: Settings
+        - listitem [ref=e15]:
+          - generic [ref=e16]:
+            - generic [ref=e17]: 
+            - text: username
+    - generic [ref=e20]:
+      - list [ref=e24]:
+        - listitem [ref=e25]:
+          - link "Account Summary" [ref=e26]:
+            - /url: /bank/redirect.html?url=account-summary.html
+        - listitem [ref=e27]:
+          - link "Account Activity" [ref=e28] [cursor=pointer]:
+            - /url: /bank/redirect.html?url=account-activity.html
+        - listitem [ref=e29]:
+          - link "Transfer Funds" [ref=e30] [cursor=pointer]:
+            - /url: /bank/redirect.html?url=transfer-funds.html
+        - listitem [ref=e31]:
+          - link "Pay Bills" [ref=e32] [cursor=pointer]:
+            - /url: /bank/redirect.html?url=pay-bills.html
+        - listitem [ref=e33]:
+          - link "My Money Map" [ref=e34] [cursor=pointer]:
+            - /url: /bank/redirect.html?url=money-map.html
+        - listitem [ref=e35]:
+          - link "Online Statements" [ref=e36] [cursor=pointer]:
+            - /url: /bank/redirect.html?url=online-statements.html
+      - generic [ref=e39]:
+        - heading "Cash Accounts" [level=2] [ref=e40]
+        - table [ref=e43]:
+          - rowgroup [ref=e48]:
+            - row "Account Balance" [ref=e49]:
+              - columnheader "Account" [ref=e50]
+              - columnheader [ref=e51]
+              - columnheader "Balance" [ref=e52]
+          - rowgroup [ref=e53]:
+            - row "Savings $1000" [ref=e54]:
+              - cell "Savings" [ref=e55]:
+                - link "Savings" [ref=e56] [cursor=pointer]:
+                  - /url: /bank/account-activity.html?accountId=1
+              - cell [ref=e57]
+              - cell "$1000" [ref=e58]
+            - row "Savings $1548" [ref=e59]:
+              - cell "Savings" [ref=e60]:
+                - link "Savings" [ref=e61] [cursor=pointer]:
+                  - /url: /bank/account-activity.html?accountId=3
+              - cell [ref=e62]
+              - cell "$1548" [ref=e63]
+        - heading "Investment Accounts" [level=2] [ref=e64]
+        - table [ref=e67]:
+          - rowgroup [ref=e72]:
+            - row "Account Balance" [ref=e73]:
+              - columnheader "Account" [ref=e74]
+              - columnheader [ref=e75]
+              - columnheader "Balance" [ref=e76]
+          - rowgroup [ref=e77]:
+            - row "Brokerage $197" [ref=e78]:
+              - cell "Brokerage" [ref=e79]:
+                - link "Brokerage" [ref=e80] [cursor=pointer]:
+                  - /url: /bank/account-activity.html?accountId=6
+              - cell [ref=e81]
+              - cell "$197" [ref=e82]
+        - heading "Credit Accounts" [level=2] [ref=e83]
+        - table [ref=e86]:
+          - rowgroup [ref=e91]:
+            - row "Account Credit Card Balance" [ref=e92]:
+              - columnheader "Account" [ref=e93]
+              - columnheader "Credit Card" [ref=e94]
+              - columnheader "Balance" [ref=e95]
+          - rowgroup [ref=e96]:
+            - row "Checking VISA 4485-5368-3381-1879 $-500.2" [ref=e97]:
+              - cell "Checking" [ref=e98]:
+                - link "Checking" [ref=e99] [cursor=pointer]:
+                  - /url: /bank/account-activity.html?accountId=2
+              - cell "VISA 4485-5368-3381-1879" [ref=e100]
+              - cell "$-500.2" [ref=e101]
+            - row "Credit Card VISA 4716-9811-6719-3943 $-265" [ref=e102]:
+              - cell "Credit Card" [ref=e103]:
+                - link "Credit Card" [ref=e104] [cursor=pointer]:
+                  - /url: /bank/account-activity.html?accountId=5
+              - cell "VISA 4716-9811-6719-3943" [ref=e105]
+              - cell "$-265" [ref=e106]
+        - heading "Loan Accounts" [level=2] [ref=e107]
+        - table [ref=e110]:
+          - rowgroup [ref=e115]:
+            - row "Account Balance" [ref=e116]:
+              - columnheader "Account" [ref=e117]
+              - columnheader [ref=e118]
+              - columnheader "Balance" [ref=e119]
+          - rowgroup [ref=e120]:
+            - row "Loan $780" [ref=e121]:
+              - cell "Loan" [ref=e122]:
+                - link "Loan" [ref=e123] [cursor=pointer]:
+                  - /url: /bank/account-activity.html?accountId=4
+              - cell [ref=e124]
+              - cell "$780" [ref=e125]
+  - generic [ref=e129]:
+    - generic [ref=e130]:
+      - list [ref=e132]:
+        - listitem [ref=e133]: Download WebInspect
+      - list [ref=e135]:
+        - listitem [ref=e136]: Terms of Use
+      - list [ref=e138]:
+        - listitem [ref=e139]: Contact Micro Focus
+        - listitem [ref=e140]: Privacy Statement
+    - generic [ref=e142]:
+      - text: The Free Online Bank Web site is published by Micro Focus Fortify for the sole purpose of demonstrating the functionality and effectiveness of Micro Focus Fortify’s WebInspect products in detecting and reporting Web application vulnerabilities. This site is not a real banking site and any similarities to third party products and/or Web sites are purely coincidental. This site is provided "as is" without warranty of any kind, either express or implied. Micro Focus Fortify does not assume any risk in relation to your use of this Web site. Use of this Web site indicates that you have read and agree to Micro Focus Fortify’s Terms of Use found at
+      - link "https://www.microfocus.com/about/legal/#privacy" [ref=e143] [cursor=pointer]:
+        - /url: https://www.microfocus.com/about/legal/#privacy
+      - text: and Micro Focus Fortify’s Online Privacy Statement found at
+      - link "https://www.microfocus.com/about/legal/#privacy" [ref=e144] [cursor=pointer]:
+        - /url: https://www.microfocus.com/about/legal/#privacy
+      - text: .
+      - text: Copyright © 2012-2018, Micro Focus Development Company. All rights reserved.
+```
