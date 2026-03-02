@@ -20,7 +20,9 @@ export class PayBillsPage {
   constructor(private readonly page: Page) {
     this.paySavedPayeeTab = this.page.getByRole('link', { name: 'Pay Saved Payee' });
     this.addNewPayeeTab = this.page.getByRole('link', { name: 'Add New Payee' });
-    this.purchaseForeignCurrencyTab = this.page.getByRole('link', { name: 'Purchase Foreign Currency' });
+    this.purchaseForeignCurrencyTab = this.page.getByRole('link', {
+      name: 'Purchase Foreign Currency',
+    });
     this.payeeDropdown = this.page.getByRole('combobox', { name: 'Payee' });
     this.accountDropdown = this.page.getByRole('combobox', { name: 'Account' });
     this.amountInput = this.page.getByRole('textbox', { name: 'Amount' });

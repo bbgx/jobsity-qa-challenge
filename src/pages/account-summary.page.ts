@@ -12,7 +12,9 @@ export class AccountSummaryPage {
 
   constructor(private readonly page: Page) {
     this.cashAccountsHeading = this.page.getByRole('heading', { name: 'Cash Accounts' });
-    this.investmentAccountsHeading = this.page.getByRole('heading', { name: 'Investment Accounts' });
+    this.investmentAccountsHeading = this.page.getByRole('heading', {
+      name: 'Investment Accounts',
+    });
     this.creditAccountsHeading = this.page.getByRole('heading', { name: 'Credit Accounts' });
     this.loanAccountsHeading = this.page.getByRole('heading', { name: 'Loan Accounts' });
     this.cashAccountsTable = this.page.locator('table').nth(0);
