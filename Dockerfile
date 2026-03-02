@@ -7,4 +7,6 @@ RUN npm install -g pnpm && pnpm install --frozen-lockfile
 
 COPY . .
 
+ENV CI=true
+
 CMD ["npx", "playwright", "test"]
