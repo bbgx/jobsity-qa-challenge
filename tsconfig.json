@@ -12,16 +12,7 @@
     "declarationMap": true,
     "sourceMap": true,
     "outDir": "./dist",
-    "rootDir": ".",
-    "baseUrl": ".",
-    "paths": {
-      "@pages/*": ["src/pages/*"],
-      "@pages": ["src/pages/index.ts"],
-      "@fixtures/*": ["src/fixtures/*"],
-      "@fixtures": ["src/fixtures/index.ts"],
-      "@data/*": ["src/data/*"],
-      "@data": ["src/data/index.ts"]
-    }
+    "rootDir": "."
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "playwright.config.ts"],
   "exclude": ["node_modules", "dist"]
