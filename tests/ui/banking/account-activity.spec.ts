@@ -1,5 +1,5 @@
 import { test, expect } from '../../../src/fixtures';
-import { accountTypes } from '../../../src/data';
+import { accountTypes, transactionSearchData } from '../../../src/data';
 
 test.describe('Account Activity', () => {
   test.beforeEach(async ({ authenticatedPage: _authenticatedPage, accountActivityPage }) => {
@@ -23,13 +23,13 @@ test.describe('Account Activity', () => {
 
   test('should find transactions by description', async ({ accountActivityPage }) => {
     await accountActivityPage.switchToFindTransactions();
-    await accountActivityPage.findByDescription('ONLINE');
+    await accountActivityPage.findByDescription(transactionSearchData.description);
     await expect(accountActivityPage.filteredTransactionsTable).toBeVisible();
   });
 
   test('should filter transactions by type', async ({ accountActivityPage }) => {
     await accountActivityPage.switchToFindTransactions();
-    await accountActivityPage.findByType('Deposit');
+    await accountActivityPage.findByType(transactionSearchData.type);
     await expect(accountActivityPage.filteredTransactionsTable).toBeVisible();
   });
 });

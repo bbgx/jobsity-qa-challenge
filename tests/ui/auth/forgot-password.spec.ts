@@ -1,4 +1,5 @@
 import { test, expect } from '../../../src/fixtures';
+import { forgotPasswordData } from '../../../src/data';
 
 test.describe('Forgot Password', () => {
   test('should display forgot password page', async ({ forgotPasswordPage }) => {
@@ -10,7 +11,7 @@ test.describe('Forgot Password', () => {
 
   test('should submit email for password recovery', async ({ forgotPasswordPage }) => {
     await forgotPasswordPage.goto();
-    await forgotPasswordPage.submitEmail('test@example.com');
+    await forgotPasswordPage.submitEmail(forgotPasswordData.email);
     await expect(forgotPasswordPage.pageBody).toContainText('email');
   });
 });

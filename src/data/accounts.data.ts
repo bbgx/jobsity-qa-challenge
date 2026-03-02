@@ -19,3 +19,14 @@ export const creditCards = {
   checking: 'VISA 4485-5368-3381-1879',
   creditCard: 'VISA 4716-9811-6719-3943',
 } as const;
+
+export const transactionSearchData = {
+  description: 'ONLINE',
+  type: 'Deposit',
+} as const;
+
+export const accountNames = {
+  savings: 'Savings',
+  checking: 'Checking',
+  brokerage: 'Brokerage',
+} as const;

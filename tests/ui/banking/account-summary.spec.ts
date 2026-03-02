@@ -1,5 +1,5 @@
 import { test, expect } from '../../../src/fixtures';
-import { expectedBalances, creditCards } from '../../../src/data';
+import { expectedBalances, creditCards, accountNames } from '../../../src/data';
 
 test.describe('Account Summary', () => {
   test.beforeEach(async ({ authenticatedPage: _authenticatedPage, accountSummaryPage }) => {
@@ -14,12 +14,12 @@ test.describe('Account Summary', () => {
   });
 
   test('should display correct savings balance', async ({ accountSummaryPage }) => {
-    const savingsRow = accountSummaryPage.getAccountRow('Savings');
+    const savingsRow = accountSummaryPage.getAccountRow(accountNames.savings);
     await expect(savingsRow.first()).toBeVisible();
   });
 
   test('should display correct brokerage balance', async ({ accountSummaryPage }) => {
-    await expect(accountSummaryPage.getBalanceForAccount('Brokerage')).toHaveText(
+    await expect(accountSummaryPage.getBalanceForAccount(accountNames.brokerage)).toHaveText(
       expectedBalances.brokerage,
     );
   });
@@ -33,7 +33,7 @@ test.describe('Account Summary', () => {
     accountSummaryPage,
     page,
   }) => {
-    await accountSummaryPage.clickAccount('Checking');
+    await accountSummaryPage.clickAccount(accountNames.checking);
     await expect(page).toHaveURL(/account-activity/);
   });
 });

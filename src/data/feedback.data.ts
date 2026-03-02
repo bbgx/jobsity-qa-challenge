@@ -4,3 +4,7 @@ export const feedbackData = {
   subject: 'Account Inquiry',
   message: 'I would like to know more about your savings accounts.',
 };
+
+export const forgotPasswordData = {
+  email: 'test@example.com',
+} as const;
