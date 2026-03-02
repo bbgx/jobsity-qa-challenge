@@ -16,7 +16,7 @@ test.describe('Foreign Currency Purchase', () => {
   test('should list all available currencies', async ({ foreignCurrencyPage }) => {
     for (const currency of currencies) {
       await expect(
-        foreignCurrencyPage.currencyDropdown.getByRole('option', { name: currency }),
+        foreignCurrencyPage.getCurrencyOption(currency),
       ).toBeAttached();
     }
   });

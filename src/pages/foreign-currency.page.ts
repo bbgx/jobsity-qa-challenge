@@ -25,6 +25,10 @@ export class ForeignCurrencyPage {
     this.successMessage = this.page.locator('#alert_content');
   }
 
+  getCurrencyOption(name: string): Locator {
+    return this.currencyDropdown.getByRole('option', { name });
+  }
+
   async selectCurrency(currency: string) {
     await this.currencyDropdown.selectOption(currency);
   }

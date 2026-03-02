@@ -13,7 +13,7 @@ test.describe('Pay Bills', () => {
 
   test('should list all saved payees', async ({ payBillsPage }) => {
     for (const payee of savedPayees) {
-      await expect(payBillsPage.payeeDropdown.getByRole('option', { name: payee })).toBeAttached();
+      await expect(payBillsPage.getPayeeOption(payee)).toBeAttached();
     }
   });
 

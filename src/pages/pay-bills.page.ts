@@ -66,6 +66,10 @@ export class PayBillsPage {
     await this.payButton.click();
   }
 
+  getPayeeOption(name: string): Locator {
+    return this.payeeDropdown.getByRole('option', { name });
+  }
+
   async addNewPayee(data: {
     payeeName: string;
     payeeAddress: string;
