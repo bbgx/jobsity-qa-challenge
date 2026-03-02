@@ -2,7 +2,7 @@ import { test, expect } from '../../../src/fixtures';
 import { paymentData, newPayeeData, savedPayees } from '../../../src/data';
 
 test.describe('Pay Bills', () => {
-  test.beforeEach(async ({ authenticatedPage, payBillsPage }) => {
+  test.beforeEach(async ({ authenticatedPage: _authenticatedPage, payBillsPage }) => {
     await payBillsPage.goto();
   });
 

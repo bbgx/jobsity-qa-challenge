@@ -2,7 +2,7 @@ import { test, expect } from '../../../src/fixtures';
 import { expectedBalances, creditCards } from '../../../src/data';
 
 test.describe('Account Summary', () => {
-  test.beforeEach(async ({ authenticatedPage, accountSummaryPage }) => {
+  test.beforeEach(async ({ authenticatedPage: _authenticatedPage, accountSummaryPage }) => {
     await accountSummaryPage.goto();
   });
 
@@ -19,7 +19,9 @@ test.describe('Account Summary', () => {
   });
 
   test('should display correct brokerage balance', async ({ accountSummaryPage }) => {
-    await expect(accountSummaryPage.getBalanceForAccount('Brokerage')).toHaveText(expectedBalances.brokerage);
+    await expect(accountSummaryPage.getBalanceForAccount('Brokerage')).toHaveText(
+      expectedBalances.brokerage,
+    );
   });
 
   test('should display credit card numbers', async ({ page }) => {
@@ -27,7 +29,10 @@ test.describe('Account Summary', () => {
     await expect(page.getByText(creditCards.creditCard)).toBeVisible();
   });
 
-  test('should navigate to account activity on account click', async ({ accountSummaryPage, page }) => {
+  test('should navigate to account activity on account click', async ({
+    accountSummaryPage,
+    page,
+  }) => {
     await accountSummaryPage.clickAccount('Checking');
     await expect(page).toHaveURL(/account-activity/);
   });

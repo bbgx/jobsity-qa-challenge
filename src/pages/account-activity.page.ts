@@ -22,7 +22,10 @@ export class AccountActivityPage {
     this.datesFromInput = page.getByRole('textbox', { name: 'Dates' });
     this.datesToInput = page.locator('#ui-tabs-2').getByRole('textbox', { name: 'To' });
     this.amountsFromInput = page.getByRole('textbox', { name: 'Amounts' });
-    this.amountsToInput = page.locator('#ui-tabs-2 .control-group').last().getByRole('textbox', { name: 'To' });
+    this.amountsToInput = page
+      .locator('#ui-tabs-2 .control-group')
+      .last()
+      .getByRole('textbox', { name: 'To' });
     this.typeDropdown = page.getByRole('combobox', { name: 'Type' });
     this.findButton = page.getByRole('button', { name: 'Find' });
   }

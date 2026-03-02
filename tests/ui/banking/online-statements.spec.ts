@@ -2,7 +2,7 @@ import { test, expect } from '../../../src/fixtures';
 import { accountTypes } from '../../../src/data';
 
 test.describe('Online Statements', () => {
-  test.beforeEach(async ({ authenticatedPage, onlineStatementsPage }) => {
+  test.beforeEach(async ({ authenticatedPage: _authenticatedPage, onlineStatementsPage }) => {
     await onlineStatementsPage.goto();
   });
 

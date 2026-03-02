@@ -2,7 +2,7 @@ import { test, expect } from '../../../src/fixtures';
 import { currencyPurchaseData, currencies } from '../../../src/data';
 
 test.describe('Foreign Currency Purchase', () => {
-  test.beforeEach(async ({ authenticatedPage, payBillsPage }) => {
+  test.beforeEach(async ({ authenticatedPage: _authenticatedPage, payBillsPage }) => {
     await payBillsPage.goto();
     await payBillsPage.switchToPurchaseForeignCurrency();
   });

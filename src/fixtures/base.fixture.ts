@@ -46,10 +46,13 @@ export const test = base.extend<AllFixtures>({
   onlineStatementsPage: async ({ page }, use) => {
     await use(createPageFixtures(page).onlineStatementsPage);
   },
-  authenticatedPage: [async ({ page }, use) => {
-    await authenticateUser(page, 'username', 'password');
-    await use();
-  }, { auto: false }],
+  authenticatedPage: [
+    async ({ page }, use) => {
+      await authenticateUser(page, 'username', 'password');
+      await use();
+    },
+    { auto: false },
+  ],
 });
 
 export { expect } from '@playwright/test';

@@ -2,7 +2,7 @@ import { test, expect } from '../../../src/fixtures';
 import { accountTypes } from '../../../src/data';
 
 test.describe('Account Activity', () => {
-  test.beforeEach(async ({ authenticatedPage, accountActivityPage }) => {
+  test.beforeEach(async ({ authenticatedPage: _authenticatedPage, accountActivityPage }) => {
     await accountActivityPage.goto();
   });
 

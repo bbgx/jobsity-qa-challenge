@@ -2,7 +2,7 @@ import { test, expect } from '../../../src/fixtures';
 import { transferData } from '../../../src/data';
 
 test.describe('Transfer Funds', () => {
-  test.beforeEach(async ({ authenticatedPage, transferFundsPage }) => {
+  test.beforeEach(async ({ authenticatedPage: _authenticatedPage, transferFundsPage }) => {
     await transferFundsPage.goto();
   });
 
