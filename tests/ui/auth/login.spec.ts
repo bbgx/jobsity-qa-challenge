@@ -3,29 +3,51 @@ import { validUser, invalidUser } from '../../../src/data';
 
 test.describe('Login', () => {
   test('should display login page', async ({ loginPage }) => {
-    await loginPage.goto();
-    await expect(loginPage.heading).toBeVisible();
-    await expect(loginPage.usernameInput).toBeVisible();
-    await expect(loginPage.passwordInput).toBeVisible();
-    await expect(loginPage.signinButton).toBeVisible();
+    await test.step('Navigate to login page', async () => {
+      await loginPage.goto();
+    });
+    await test.step('Verify form elements are visible', async () => {
+      await expect(loginPage.heading).toBeVisible();
+      await expect(loginPage.usernameInput).toBeVisible();
+      await expect(loginPage.passwordInput).toBeVisible();
+      await expect(loginPage.signinButton).toBeVisible();
+    });
   });
 
   test('should login with valid credentials', async ({ loginPage, accountSummaryPage, page }) => {
-    await loginPage.goto();
-    await loginPage.login(validUser.username, validUser.password);
-    await accountSummaryPage.goto();
-    await expect(page).toHaveURL(/account-summary/);
+    await test.step('Navigate to login page', async () => {
+      await loginPage.goto();
+    });
+    await test.step('Log in with valid credentials', async () => {
+      await loginPage.login(validUser.username, validUser.password);
+    });
+    await test.step('Verify redirect to Account Summary', async () => {
+      await accountSummaryPage.goto();
+      await expect(page).toHaveURL(/account-summary/);
+    });
   });
 
   test('should show error with invalid credentials', async ({ loginPage }) => {
-    await loginPage.goto();
-    await loginPage.login(invalidUser.username, invalidUser.password);
-    await expect(loginPage.loginError).toBeVisible();
+    await test.step('Navigate to login page', async () => {
+      await loginPage.goto();
+    });
+    await test.step('Enter invalid credentials', async () => {
+      await loginPage.login(invalidUser.username, invalidUser.password);
+    });
+    await test.step('Verify error message is displayed', async () => {
+      await expect(loginPage.loginError).toBeVisible();
+    });
   });
 
   test('should navigate to forgot password', async ({ loginPage, forgotPasswordPage }) => {
-    await loginPage.goto();
-    await loginPage.clickForgotPassword();
-    await expect(forgotPasswordPage.heading).toBeVisible();
+    await test.step('Navigate to login page', async () => {
+      await loginPage.goto();
+    });
+    await test.step('Click forgot password link', async () => {
+      await loginPage.clickForgotPassword();
+    });
+    await test.step('Verify forgot password page is displayed', async () => {
+      await expect(forgotPasswordPage.heading).toBeVisible();
+    });
   });
 });

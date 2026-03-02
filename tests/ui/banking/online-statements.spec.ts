@@ -7,12 +7,18 @@ test.describe('Online Statements', () => {
   });
 
   test('should display statements page', async ({ onlineStatementsPage }) => {
-    await expect(onlineStatementsPage.heading).toBeVisible();
-    await expect(onlineStatementsPage.accountDropdown).toBeVisible();
+    await test.step('Verify statements page elements are visible', async () => {
+      await expect(onlineStatementsPage.heading).toBeVisible();
+      await expect(onlineStatementsPage.accountDropdown).toBeVisible();
+    });
   });
 
   test('should allow account selection', async ({ onlineStatementsPage }) => {
-    await onlineStatementsPage.selectAccount(accountTypes.checking);
-    await expect(onlineStatementsPage.accountDropdown).toHaveValue(/2/);
+    await test.step('Select checking account', async () => {
+      await onlineStatementsPage.selectAccount(accountTypes.checking);
+    });
+    await test.step('Verify account is selected', async () => {
+      await expect(onlineStatementsPage.accountDropdown).toHaveValue(/2/);
+    });
   });
 });

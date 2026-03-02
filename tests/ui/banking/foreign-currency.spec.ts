@@ -8,31 +8,47 @@ test.describe('Foreign Currency Purchase', () => {
   });
 
   test('should display foreign currency form', async ({ foreignCurrencyPage }) => {
-    await expect(foreignCurrencyPage.heading).toBeVisible();
-    await expect(foreignCurrencyPage.currencyDropdown).toBeVisible();
-    await expect(foreignCurrencyPage.purchaseButton).toBeVisible();
+    await test.step('Verify foreign currency form elements are visible', async () => {
+      await expect(foreignCurrencyPage.heading).toBeVisible();
+      await expect(foreignCurrencyPage.currencyDropdown).toBeVisible();
+      await expect(foreignCurrencyPage.purchaseButton).toBeVisible();
+    });
   });
 
   test('should list all available currencies', async ({ foreignCurrencyPage }) => {
-    for (const currency of currencies) {
-      await expect(foreignCurrencyPage.getCurrencyOption(currency)).toBeAttached();
-    }
+    await test.step('Verify all currencies are listed in dropdown', async () => {
+      for (const currency of currencies) {
+        await expect(foreignCurrencyPage.getCurrencyOption(currency)).toBeAttached();
+      }
+    });
   });
 
   test('should calculate conversion rate', async ({ foreignCurrencyPage }) => {
-    await foreignCurrencyPage.selectCurrency(currencyPurchaseData.currency);
-    await foreignCurrencyPage.setAmount(currencyPurchaseData.amount);
-    await foreignCurrencyPage.selectUSD();
-    await foreignCurrencyPage.calculateCosts();
-    await expect(foreignCurrencyPage.sellRate).not.toHaveText('');
+    await test.step('Select currency and enter amount', async () => {
+      await foreignCurrencyPage.selectCurrency(currencyPurchaseData.currency);
+      await foreignCurrencyPage.setAmount(currencyPurchaseData.amount);
+      await foreignCurrencyPage.selectUSD();
+    });
+    await test.step('Calculate conversion costs', async () => {
+      await foreignCurrencyPage.calculateCosts();
+    });
+    await test.step('Verify sell rate is displayed', async () => {
+      await expect(foreignCurrencyPage.sellRate).not.toHaveText('');
+    });
   });
 
   test('should purchase foreign currency', async ({ foreignCurrencyPage }) => {
-    await foreignCurrencyPage.selectCurrency(currencyPurchaseData.currency);
-    await foreignCurrencyPage.setAmount(currencyPurchaseData.amount);
-    await foreignCurrencyPage.selectUSD();
-    await foreignCurrencyPage.calculateCosts();
-    await foreignCurrencyPage.purchase();
-    await expect(foreignCurrencyPage.successMessage).toBeVisible();
+    await test.step('Select currency and enter amount', async () => {
+      await foreignCurrencyPage.selectCurrency(currencyPurchaseData.currency);
+      await foreignCurrencyPage.setAmount(currencyPurchaseData.amount);
+      await foreignCurrencyPage.selectUSD();
+    });
+    await test.step('Calculate costs and purchase', async () => {
+      await foreignCurrencyPage.calculateCosts();
+      await foreignCurrencyPage.purchase();
+    });
+    await test.step('Verify purchase success message', async () => {
+      await expect(foreignCurrencyPage.successMessage).toBeVisible();
+    });
   });
 });

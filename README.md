@@ -2,6 +2,15 @@
 
 Playwright end to end test suite for [ZeroBank](http://zero.webappsecurity.com/), a demo online banking application. The suite validates authentication flows, account management, fund transfers, bill payments, foreign currency operations, and general navigation across multiple browsers and viewports.
 
+## Prerequisites
+
+| Program | Version | Purpose |
+| ------- | ------- | ------- |
+| [Node.js](https://nodejs.org/) | >= 20 | JavaScript runtime |
+| [pnpm](https://pnpm.io/) | >= 9 | Package manager |
+| [Docker](https://www.docker.com/) | >= 24 | Containerized execution (optional) |
+| [Allure CLI](https://docs.qameta.io/allure/) | >= 2.27 | Allure report generation (optional) |
+
 ## Setup
 
 ```bash
@@ -71,7 +80,6 @@ tests/
     banking/                     Account activity, summaries, transfers, bills, currency
     feedback/                    Feedback form submission
     navigation/                  Navbar, search, mobile responsive layout
-  api/                           Reserved for future API level tests
 ```
 
 ## Architecture
