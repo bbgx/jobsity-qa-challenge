@@ -10,9 +10,9 @@ test.describe('Account Activity', () => {
     await expect(accountActivityPage.accountDropdown).toBeVisible();
   });
 
-  test('should show transactions for selected account', async ({ accountActivityPage, page }) => {
+  test('should show transactions for selected account', async ({ accountActivityPage }) => {
     await accountActivityPage.selectAccount(accountTypes.checking);
-    await expect(page.locator('table')).toBeVisible();
+    await expect(accountActivityPage.showTransactionsTable).toBeVisible();
   });
 
   test('should switch to find transactions tab', async ({ accountActivityPage }) => {
@@ -21,15 +21,15 @@ test.describe('Account Activity', () => {
     await expect(accountActivityPage.findButton).toBeVisible();
   });
 
-  test('should find transactions by description', async ({ accountActivityPage, page }) => {
+  test('should find transactions by description', async ({ accountActivityPage }) => {
     await accountActivityPage.switchToFindTransactions();
     await accountActivityPage.findByDescription('ONLINE');
-    await expect(page.locator('#filtered_transactions_for_account')).toBeVisible();
+    await expect(accountActivityPage.filteredTransactionsTable).toBeVisible();
   });
 
-  test('should filter transactions by type', async ({ accountActivityPage, page }) => {
+  test('should filter transactions by type', async ({ accountActivityPage }) => {
     await accountActivityPage.switchToFindTransactions();
     await accountActivityPage.findByType('Deposit');
-    await expect(page.locator('#filtered_transactions_for_account')).toBeVisible();
+    await expect(accountActivityPage.filteredTransactionsTable).toBeVisible();
   });
 });

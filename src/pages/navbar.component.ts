@@ -10,13 +10,13 @@ export class NavbarComponent {
   readonly usernameDisplay: Locator;
 
   constructor(private readonly page: Page) {
-    this.homeLink = page.locator('#homeMenu');
-    this.onlineBankingLink = page.locator('#onlineBankingMenu');
-    this.feedbackLink = page.locator('#feedback');
-    this.searchBox = page.getByRole('textbox', { name: 'Search' });
-    this.signinButton = page.getByRole('button', { name: 'Signin' });
-    this.settingsLink = page.locator('text=Settings');
-    this.usernameDisplay = page.locator('text=username');
+    this.homeLink = this.page.locator('#homeMenu');
+    this.onlineBankingLink = this.page.locator('#onlineBankingMenu');
+    this.feedbackLink = this.page.locator('#feedback');
+    this.searchBox = this.page.getByRole('textbox', { name: 'Search' });
+    this.signinButton = this.page.getByRole('button', { name: 'Signin' });
+    this.settingsLink = this.page.locator('text=Settings');
+    this.usernameDisplay = this.page.locator('text=username');
   }
 
   async navigateHome() {

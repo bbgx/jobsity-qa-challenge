@@ -11,14 +11,14 @@ export class AccountSummaryPage {
   readonly loanAccountsTable: Locator;
 
   constructor(private readonly page: Page) {
-    this.cashAccountsHeading = page.getByRole('heading', { name: 'Cash Accounts' });
-    this.investmentAccountsHeading = page.getByRole('heading', { name: 'Investment Accounts' });
-    this.creditAccountsHeading = page.getByRole('heading', { name: 'Credit Accounts' });
-    this.loanAccountsHeading = page.getByRole('heading', { name: 'Loan Accounts' });
-    this.cashAccountsTable = page.locator('table').nth(0);
-    this.investmentAccountsTable = page.locator('table').nth(1);
-    this.creditAccountsTable = page.locator('table').nth(2);
-    this.loanAccountsTable = page.locator('table').nth(3);
+    this.cashAccountsHeading = this.page.getByRole('heading', { name: 'Cash Accounts' });
+    this.investmentAccountsHeading = this.page.getByRole('heading', { name: 'Investment Accounts' });
+    this.creditAccountsHeading = this.page.getByRole('heading', { name: 'Credit Accounts' });
+    this.loanAccountsHeading = this.page.getByRole('heading', { name: 'Loan Accounts' });
+    this.cashAccountsTable = this.page.locator('table').nth(0);
+    this.investmentAccountsTable = this.page.locator('table').nth(1);
+    this.creditAccountsTable = this.page.locator('table').nth(2);
+    this.loanAccountsTable = this.page.locator('table').nth(3);
   }
 
   async goto() {
@@ -31,6 +31,10 @@ export class AccountSummaryPage {
 
   getBalanceForAccount(accountName: string) {
     return this.getAccountRow(accountName).getByRole('cell').last();
+  }
+
+  getCreditCardText(cardNumber: string) {
+    return this.page.getByText(cardNumber);
   }
 
   async clickAccount(accountName: string) {

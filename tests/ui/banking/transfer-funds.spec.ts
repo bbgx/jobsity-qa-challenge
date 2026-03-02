@@ -14,8 +14,8 @@ test.describe('Transfer Funds', () => {
     await expect(transferFundsPage.continueButton).toBeVisible();
   });
 
-  test('should transfer funds between accounts', async ({ transferFundsPage, page }) => {
+  test('should transfer funds between accounts', async ({ transferFundsPage }) => {
     await transferFundsPage.transferFunds(transferData);
-    await expect(page.locator('#btn_submit')).toBeVisible();
+    await expect(transferFundsPage.submitButton).toBeVisible();
   });
 });

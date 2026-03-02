@@ -1,14 +1,10 @@
 import { test as base, type Page } from '@playwright/test';
+import { LoginPage } from '../pages';
 
 export async function authenticateUser(page: Page, username: string, password: string) {
-  await page.goto('/login.html');
-  await page.getByRole('textbox', { name: 'Login' }).fill(username);
-  await page.getByRole('textbox', { name: 'Password' }).fill(password);
-  await page
-    .getByRole('button', { name: 'Sign in' })
-    .click()
-    .catch(() => {});
-  await page.waitForTimeout(500);
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login(username, password);
   await page.goto('http://zero.webappsecurity.com/bank/account-summary.html');
 }
 

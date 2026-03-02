@@ -6,36 +6,36 @@ test.describe('Feedback Form Validation', () => {
     await feedbackPage.goto();
   });
 
-  test('should require name field', async ({ feedbackPage, page }) => {
+  test('should require name field', async ({ feedbackPage }) => {
     await feedbackPage.emailInput.fill(feedbackData.email);
     await feedbackPage.subjectInput.fill(feedbackData.subject);
     await feedbackPage.messageInput.fill(feedbackData.message);
     await feedbackPage.sendMessageButton.click();
-    await expect(page.locator('body')).not.toContainText('Thank you');
+    await expect(feedbackPage.pageBody).not.toContainText('Thank you');
   });
 
-  test('should require email field', async ({ feedbackPage, page }) => {
+  test('should require email field', async ({ feedbackPage }) => {
     await feedbackPage.nameInput.fill(feedbackData.name);
     await feedbackPage.subjectInput.fill(feedbackData.subject);
     await feedbackPage.messageInput.fill(feedbackData.message);
     await feedbackPage.sendMessageButton.click();
-    await expect(page.locator('body')).not.toContainText('Thank you');
+    await expect(feedbackPage.pageBody).not.toContainText('Thank you');
   });
 
-  test('should require subject field', async ({ feedbackPage, page }) => {
+  test('should require subject field', async ({ feedbackPage }) => {
     await feedbackPage.nameInput.fill(feedbackData.name);
     await feedbackPage.emailInput.fill(feedbackData.email);
     await feedbackPage.messageInput.fill(feedbackData.message);
     await feedbackPage.sendMessageButton.click();
-    await expect(page.locator('body')).not.toContainText('Thank you');
+    await expect(feedbackPage.pageBody).not.toContainText('Thank you');
   });
 
-  test('should require message field', async ({ feedbackPage, page }) => {
+  test('should require message field', async ({ feedbackPage }) => {
     await feedbackPage.nameInput.fill(feedbackData.name);
     await feedbackPage.emailInput.fill(feedbackData.email);
     await feedbackPage.subjectInput.fill(feedbackData.subject);
     await feedbackPage.sendMessageButton.click();
-    await expect(page.locator('body')).not.toContainText('Thank you');
+    await expect(feedbackPage.pageBody).not.toContainText('Thank you');
   });
 
   test('should clear all fields when clear button is clicked', async ({ feedbackPage }) => {

@@ -8,15 +8,17 @@ export class FeedbackPage {
   readonly sendMessageButton: Locator;
   readonly clearButton: Locator;
   readonly heading: Locator;
+  readonly pageBody: Locator;
 
   constructor(private readonly page: Page) {
-    this.nameInput = page.getByRole('textbox', { name: 'Your Name' });
-    this.emailInput = page.getByRole('textbox', { name: 'Your email address' });
-    this.subjectInput = page.getByRole('textbox', { name: 'Subject' });
-    this.messageInput = page.getByRole('textbox', { name: 'Type your questions here...' });
-    this.sendMessageButton = page.getByRole('button', { name: 'Send Message' });
-    this.clearButton = page.getByRole('button', { name: 'Clear' });
-    this.heading = page.getByRole('heading', { name: 'Feedback' });
+    this.nameInput = this.page.getByRole('textbox', { name: 'Your Name' });
+    this.emailInput = this.page.getByRole('textbox', { name: 'Your email address' });
+    this.subjectInput = this.page.getByRole('textbox', { name: 'Subject' });
+    this.messageInput = this.page.getByRole('textbox', { name: 'Type your questions here...' });
+    this.sendMessageButton = this.page.getByRole('button', { name: 'Send Message' });
+    this.clearButton = this.page.getByRole('button', { name: 'Clear' });
+    this.heading = this.page.getByRole('heading', { name: 'Feedback' });
+    this.pageBody = this.page.locator('body');
   }
 
   async goto() {

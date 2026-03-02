@@ -24,9 +24,9 @@ test.describe('Account Summary', () => {
     );
   });
 
-  test('should display credit card numbers', async ({ page }) => {
-    await expect(page.getByText(creditCards.checking)).toBeVisible();
-    await expect(page.getByText(creditCards.creditCard)).toBeVisible();
+  test('should display credit card numbers', async ({ accountSummaryPage }) => {
+    await expect(accountSummaryPage.getCreditCardText(creditCards.checking)).toBeVisible();
+    await expect(accountSummaryPage.getCreditCardText(creditCards.creditCard)).toBeVisible();
   });
 
   test('should navigate to account activity on account click', async ({

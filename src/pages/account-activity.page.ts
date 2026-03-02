@@ -12,22 +12,26 @@ export class AccountActivityPage {
   readonly amountsToInput: Locator;
   readonly typeDropdown: Locator;
   readonly findButton: Locator;
+  readonly filteredTransactionsTable: Locator;
+  readonly showTransactionsTable: Locator;
 
   constructor(private readonly page: Page) {
-    this.showTransactionsTab = page.getByRole('link', { name: 'Show Transactions' });
-    this.findTransactionsTab = page.getByRole('link', { name: 'Find Transactions' });
-    this.accountDropdown = page.getByRole('combobox', { name: 'Account' });
-    this.transactionsTable = page.locator('#all_transactions_for_account table');
-    this.descriptionInput = page.getByRole('textbox', { name: 'Description' });
-    this.datesFromInput = page.getByRole('textbox', { name: 'Dates' });
-    this.datesToInput = page.locator('#ui-tabs-2').getByRole('textbox', { name: 'To' });
-    this.amountsFromInput = page.getByRole('textbox', { name: 'Amounts' });
-    this.amountsToInput = page
+    this.showTransactionsTab = this.page.getByRole('link', { name: 'Show Transactions' });
+    this.findTransactionsTab = this.page.getByRole('link', { name: 'Find Transactions' });
+    this.accountDropdown = this.page.getByRole('combobox', { name: 'Account' });
+    this.transactionsTable = this.page.locator('#all_transactions_for_account table');
+    this.descriptionInput = this.page.getByRole('textbox', { name: 'Description' });
+    this.datesFromInput = this.page.getByRole('textbox', { name: 'Dates' });
+    this.datesToInput = this.page.locator('#ui-tabs-2').getByRole('textbox', { name: 'To' });
+    this.amountsFromInput = this.page.getByRole('textbox', { name: 'Amounts' });
+    this.amountsToInput = this.page
       .locator('#ui-tabs-2 .control-group')
       .last()
       .getByRole('textbox', { name: 'To' });
-    this.typeDropdown = page.getByRole('combobox', { name: 'Type' });
-    this.findButton = page.getByRole('button', { name: 'Find' });
+    this.typeDropdown = this.page.getByRole('combobox', { name: 'Type' });
+    this.findButton = this.page.getByRole('button', { name: 'Find' });
+    this.filteredTransactionsTable = this.page.locator('#filtered_transactions_for_account');
+    this.showTransactionsTable = this.page.locator('table').first();
   }
 
   async goto() {

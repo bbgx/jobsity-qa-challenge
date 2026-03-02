@@ -8,15 +8,17 @@ export class TransferFundsPage {
   readonly descriptionInput: Locator;
   readonly continueButton: Locator;
   readonly confirmationMessage: Locator;
+  readonly submitButton: Locator;
 
   constructor(private readonly page: Page) {
-    this.heading = page.getByRole('heading', { name: 'Transfer Money & Make Payments' });
-    this.fromAccountDropdown = page.getByRole('combobox', { name: 'From Account' });
-    this.toAccountDropdown = page.getByRole('combobox', { name: 'To Account' });
-    this.amountInput = page.getByRole('textbox', { name: 'Amount' });
-    this.descriptionInput = page.getByRole('textbox', { name: 'Description' });
-    this.continueButton = page.getByRole('button', { name: 'Continue' });
-    this.confirmationMessage = page.locator('.alert-success');
+    this.heading = this.page.getByRole('heading', { name: 'Transfer Money & Make Payments' });
+    this.fromAccountDropdown = this.page.getByRole('combobox', { name: 'From Account' });
+    this.toAccountDropdown = this.page.getByRole('combobox', { name: 'To Account' });
+    this.amountInput = this.page.getByRole('textbox', { name: 'Amount' });
+    this.descriptionInput = this.page.getByRole('textbox', { name: 'Description' });
+    this.continueButton = this.page.getByRole('button', { name: 'Continue' });
+    this.confirmationMessage = this.page.locator('.alert-success');
+    this.submitButton = this.page.locator('#btn_submit');
   }
 
   async goto() {

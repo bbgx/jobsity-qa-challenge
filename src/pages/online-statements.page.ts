@@ -5,8 +5,8 @@ export class OnlineStatementsPage {
   readonly accountDropdown: Locator;
 
   constructor(private readonly page: Page) {
-    this.heading = page.getByRole('heading', { name: 'Statements & Documents' });
-    this.accountDropdown = page.getByRole('combobox', { name: 'Account' });
+    this.heading = this.page.getByRole('heading', { name: 'Statements & Documents' });
+    this.accountDropdown = this.page.getByRole('combobox', { name: 'Account' });
   }
 
   async goto() {

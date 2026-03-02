@@ -9,12 +9,12 @@ export class BankingSidebarComponent {
   readonly onlineStatementsLink: Locator;
 
   constructor(private readonly page: Page) {
-    this.accountSummaryLink = page.getByRole('link', { name: 'Account Summary' });
-    this.accountActivityLink = page.getByRole('link', { name: 'Account Activity' });
-    this.transferFundsLink = page.getByRole('link', { name: 'Transfer Funds' });
-    this.payBillsLink = page.getByRole('link', { name: 'Pay Bills' });
-    this.myMoneyMapLink = page.getByRole('link', { name: 'My Money Map' });
-    this.onlineStatementsLink = page.getByRole('link', { name: 'Online Statements' });
+    this.accountSummaryLink = this.page.getByRole('link', { name: 'Account Summary' });
+    this.accountActivityLink = this.page.getByRole('link', { name: 'Account Activity' });
+    this.transferFundsLink = this.page.getByRole('link', { name: 'Transfer Funds' });
+    this.payBillsLink = this.page.getByRole('link', { name: 'Pay Bills' });
+    this.myMoneyMapLink = this.page.getByRole('link', { name: 'My Money Map' });
+    this.onlineStatementsLink = this.page.getByRole('link', { name: 'Online Statements' });
   }
 
   async navigateToAccountSummary() {

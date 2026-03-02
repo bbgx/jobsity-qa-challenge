@@ -3,9 +3,9 @@ import { test, expect } from '../../../src/fixtures';
 test.describe('Mobile Responsive Layout', () => {
   test.use({ viewport: { width: 375, height: 667 } });
 
-  test('should display mobile navigation on home page', async ({ homePage, page }) => {
+  test('should display mobile navigation on home page', async ({ homePage }) => {
     await homePage.goto();
-    await expect(page.locator('.navbar')).toBeVisible();
+    await expect(homePage.navbar).toBeVisible();
   });
 
   test('should adapt layout on login page for mobile', async ({ loginPage }) => {

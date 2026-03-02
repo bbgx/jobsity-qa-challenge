@@ -6,13 +6,15 @@ export class HomePage {
   readonly onlineBankingLink: Locator;
   readonly feedbackLink: Locator;
   readonly homeLink: Locator;
+  readonly navbar: Locator;
 
   constructor(private readonly page: Page) {
-    this.signinButton = page.getByRole('button', { name: 'Signin' });
-    this.searchBox = page.getByRole('textbox', { name: 'Search' });
-    this.onlineBankingLink = page.locator('#onlineBankingMenu');
-    this.feedbackLink = page.locator('#feedback');
-    this.homeLink = page.locator('#homeMenu');
+    this.signinButton = this.page.getByRole('button', { name: 'Signin' });
+    this.searchBox = this.page.getByRole('textbox', { name: 'Search' });
+    this.onlineBankingLink = this.page.locator('#onlineBankingMenu');
+    this.feedbackLink = this.page.locator('#feedback');
+    this.homeLink = this.page.locator('#homeMenu');
+    this.navbar = this.page.locator('.navbar');
   }
 
   async goto() {

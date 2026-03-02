@@ -18,21 +18,21 @@ export class PayBillsPage {
   readonly successMessage: Locator;
 
   constructor(private readonly page: Page) {
-    this.paySavedPayeeTab = page.getByRole('link', { name: 'Pay Saved Payee' });
-    this.addNewPayeeTab = page.getByRole('link', { name: 'Add New Payee' });
-    this.purchaseForeignCurrencyTab = page.getByRole('link', { name: 'Purchase Foreign Currency' });
-    this.payeeDropdown = page.getByRole('combobox', { name: 'Payee' });
-    this.accountDropdown = page.getByRole('combobox', { name: 'Account' });
-    this.amountInput = page.getByRole('textbox', { name: 'Amount' });
-    this.dateInput = page.getByRole('textbox', { name: 'Date' });
-    this.descriptionInput = page.getByRole('textbox', { name: 'Description' });
-    this.payButton = page.getByRole('button', { name: 'Pay' });
-    this.payeeNameInput = page.getByRole('textbox', { name: 'Payee Name' });
-    this.payeeAddressInput = page.getByRole('textbox', { name: 'Payee Address' });
-    this.payeeAccountInput = page.getByRole('textbox', { name: 'Account' });
-    this.payeeDetailsInput = page.getByRole('textbox', { name: 'Payee Details' });
-    this.addButton = page.getByRole('button', { name: 'Add' });
-    this.successMessage = page.locator('#alert_content');
+    this.paySavedPayeeTab = this.page.getByRole('link', { name: 'Pay Saved Payee' });
+    this.addNewPayeeTab = this.page.getByRole('link', { name: 'Add New Payee' });
+    this.purchaseForeignCurrencyTab = this.page.getByRole('link', { name: 'Purchase Foreign Currency' });
+    this.payeeDropdown = this.page.getByRole('combobox', { name: 'Payee' });
+    this.accountDropdown = this.page.getByRole('combobox', { name: 'Account' });
+    this.amountInput = this.page.getByRole('textbox', { name: 'Amount' });
+    this.dateInput = this.page.getByRole('textbox', { name: 'Date' });
+    this.descriptionInput = this.page.getByRole('textbox', { name: 'Description' });
+    this.payButton = this.page.getByRole('button', { name: 'Pay' });
+    this.payeeNameInput = this.page.getByRole('textbox', { name: 'Payee Name' });
+    this.payeeAddressInput = this.page.getByRole('textbox', { name: 'Payee Address' });
+    this.payeeAccountInput = this.page.getByRole('textbox', { name: 'Account' });
+    this.payeeDetailsInput = this.page.getByRole('textbox', { name: 'Payee Details' });
+    this.addButton = this.page.getByRole('button', { name: 'Add' });
+    this.successMessage = this.page.locator('#alert_content');
   }
 
   async goto() {

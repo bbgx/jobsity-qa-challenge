@@ -10,13 +10,13 @@ export class LoginPage {
   readonly loginError: Locator;
 
   constructor(private readonly page: Page) {
-    this.usernameInput = page.getByRole('textbox', { name: 'Login' });
-    this.passwordInput = page.getByRole('textbox', { name: 'Password' });
-    this.signinButton = page.getByRole('button', { name: 'Sign in' });
-    this.forgotPasswordLink = page.getByRole('link', { name: 'Forgot your password ?' });
-    this.keepSignedInCheckbox = page.getByRole('checkbox', { name: 'Keep me signed in' });
-    this.heading = page.getByRole('heading', { name: 'Log in to ZeroBank' });
-    this.loginError = page.locator('.alert-error');
+    this.usernameInput = this.page.getByRole('textbox', { name: 'Login' });
+    this.passwordInput = this.page.getByRole('textbox', { name: 'Password' });
+    this.signinButton = this.page.getByRole('button', { name: 'Sign in' });
+    this.forgotPasswordLink = this.page.getByRole('link', { name: 'Forgot your password ?' });
+    this.keepSignedInCheckbox = this.page.getByRole('checkbox', { name: 'Keep me signed in' });
+    this.heading = this.page.getByRole('heading', { name: 'Log in to ZeroBank' });
+    this.loginError = this.page.locator('.alert-error');
   }
 
   async goto() {

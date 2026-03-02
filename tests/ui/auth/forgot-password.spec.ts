@@ -8,9 +8,9 @@ test.describe('Forgot Password', () => {
     await expect(forgotPasswordPage.sendPasswordButton).toBeVisible();
   });
 
-  test('should submit email for password recovery', async ({ forgotPasswordPage, page }) => {
+  test('should submit email for password recovery', async ({ forgotPasswordPage }) => {
     await forgotPasswordPage.goto();
     await forgotPasswordPage.submitEmail('test@example.com');
-    await expect(page.locator('body')).toContainText('email');
+    await expect(forgotPasswordPage.pageBody).toContainText('email');
   });
 });

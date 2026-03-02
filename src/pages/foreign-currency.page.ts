@@ -13,16 +13,16 @@ export class ForeignCurrencyPage {
   readonly successMessage: Locator;
 
   constructor(private readonly page: Page) {
-    this.heading = page.getByRole('heading', { name: 'Purchase foreign currency cash' });
-    this.currencyDropdown = page.getByRole('combobox', { name: 'Currency' });
-    this.amountInput = page.getByRole('textbox', { name: 'Amount Conversion Amount' });
-    this.usdRadio = page.getByRole('radio', { name: 'U.S. dollar (USD)' });
-    this.selectedCurrencyRadio = page.getByRole('radio', { name: 'Selected currency' });
-    this.calculateButton = page.getByRole('button', { name: 'Calculate Costs' });
-    this.purchaseButton = page.getByRole('button', { name: 'Purchase' });
-    this.conversionAmount = page.locator('#purchase_cash_conversion_amount');
-    this.sellRate = page.locator('#sp_sell_rate');
-    this.successMessage = page.locator('#alert_content');
+    this.heading = this.page.getByRole('heading', { name: 'Purchase foreign currency cash' });
+    this.currencyDropdown = this.page.getByRole('combobox', { name: 'Currency' });
+    this.amountInput = this.page.getByRole('textbox', { name: 'Amount Conversion Amount' });
+    this.usdRadio = this.page.getByRole('radio', { name: 'U.S. dollar (USD)' });
+    this.selectedCurrencyRadio = this.page.getByRole('radio', { name: 'Selected currency' });
+    this.calculateButton = this.page.getByRole('button', { name: 'Calculate Costs' });
+    this.purchaseButton = this.page.getByRole('button', { name: 'Purchase' });
+    this.conversionAmount = this.page.locator('#purchase_cash_conversion_amount');
+    this.sellRate = this.page.locator('#sp_sell_rate');
+    this.successMessage = this.page.locator('#alert_content');
   }
 
   async selectCurrency(currency: string) {
