@@ -1,5 +1,5 @@
-import { test, expect } from '../../src/fixtures';
-import { feedbackData } from '../../src/data';
+import { test, expect } from '../../../src/fixtures';
+import { feedbackData } from '../../../src/data';
 
 test.describe('Feedback Form', () => {
   test('should display feedback form', async ({ feedbackPage }) => {
