@@ -12,7 +12,9 @@
     "report": "playwright show-report",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "allure:generate": "allure generate allure-results -o allure-report --clean",
+    "allure:open": "allure open allure-report"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +24,7 @@
     "@types/node": "^25.3.3",
     "@typescript-eslint/eslint-plugin": "^8.56.1",
     "@typescript-eslint/parser": "^8.56.1",
+    "allure-playwright": "^3.5.0",
     "eslint": "^10.0.2",
     "eslint-plugin-playwright": "^2.9.0",
     "prettier": "^3.8.1",

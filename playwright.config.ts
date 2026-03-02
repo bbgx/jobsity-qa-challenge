@@ -6,7 +6,9 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 4 : undefined,
-  reporter: process.env.CI ? [['blob'], ['list']] : [['html', { open: 'never' }], ['list']],
+  reporter: process.env.CI
+    ? [['blob'], ['allure-playwright'], ['list']]
+    : [['html', { open: 'never' }], ['allure-playwright'], ['list']],
   use: {
     baseURL: 'http://zero.webappsecurity.com',
     trace: 'on-first-retry',

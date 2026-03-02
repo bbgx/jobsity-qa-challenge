@@ -17,6 +17,8 @@ pnpm test:ui              # UI tests only
 pnpm test:headed          # watch tests run in a real browser
 pnpm test:debug           # step through tests with the Playwright inspector
 pnpm report               # open the HTML report from the last run
+pnpm allure:generate      # generate Allure report from results
+pnpm allure:open          # open Allure report in browser
 pnpm lint                 # run ESLint
 pnpm format               # format all files with Prettier
 pnpm format:check         # check formatting without writing
@@ -86,31 +88,31 @@ tests/
 
 ## Browser Matrix
 
-| Project | Engine | Viewport | Scope |
-|---------|--------|----------|-------|
-| chromium | Chromium | 1280 x 720 | All tests except mobile |
-| firefox | Firefox | 1280 x 720 | All tests except mobile |
-| webkit | WebKit (Safari) | 1280 x 720 | All tests except mobile |
-| mobile-chrome | Chromium | 393 x 851 (Pixel 5) | Mobile responsive tests only |
+| Project       | Engine          | Viewport            | Scope                        |
+| ------------- | --------------- | ------------------- | ---------------------------- |
+| chromium      | Chromium        | 1280 x 720          | All tests except mobile      |
+| firefox       | Firefox         | 1280 x 720          | All tests except mobile      |
+| webkit        | WebKit (Safari) | 1280 x 720          | All tests except mobile      |
+| mobile-chrome | Chromium        | 393 x 851 (Pixel 5) | Mobile responsive tests only |
 
 ## Test Coverage
 
-| Area | Tests | What is verified |
-|------|-------|------------------|
-| Authentication | 4 | Login form, valid and invalid credentials, forgot password navigation |
-| Forgot Password | 2 | Form display, email submission |
-| Feedback Validation | 5 | Required fields, form clearing |
-| Feedback Submission | 3 | Form display, submit, clear |
-| Account Summary | 5 | Balance sections, credit cards, account navigation |
-| Account Activity | 5 | Transaction display, tab switching, search by description and type |
-| Transfer Funds | 2 | Form display, successful transfer |
-| Pay Bills | 5 | Payee listing, payment, new payee creation |
-| Foreign Currency | 4 | Currency listing, conversion rate, purchase |
-| Online Statements | 2 | Page display, account selection |
-| Navigation | 3 | Online banking link, feedback link, signin button |
-| Search | 1 | Search submission and results page |
-| Mobile Responsive | 3 | Home, login, and feedback page layout on mobile viewport |
-| **Total** | **44** | |
+| Area                | Tests  | What is verified                                                      |
+| ------------------- | ------ | --------------------------------------------------------------------- |
+| Authentication      | 4      | Login form, valid and invalid credentials, forgot password navigation |
+| Forgot Password     | 2      | Form display, email submission                                        |
+| Feedback Validation | 5      | Required fields, form clearing                                        |
+| Feedback Submission | 3      | Form display, submit, clear                                           |
+| Account Summary     | 5      | Balance sections, credit cards, account navigation                    |
+| Account Activity    | 5      | Transaction display, tab switching, search by description and type    |
+| Transfer Funds      | 2      | Form display, successful transfer                                     |
+| Pay Bills           | 5      | Payee listing, payment, new payee creation                            |
+| Foreign Currency    | 4      | Currency listing, conversion rate, purchase                           |
+| Online Statements   | 2      | Page display, account selection                                       |
+| Navigation          | 3      | Online banking link, feedback link, signin button                     |
+| Search              | 1      | Search submission and results page                                    |
+| Mobile Responsive   | 3      | Home, login, and feedback page layout on mobile viewport              |
+| **Total**           | **44** |                                                                       |
 
 ## Docker
 
@@ -129,6 +131,6 @@ docker run --rm zerobank-tests
 
 ## Continuous Integration
 
-The repository includes a GitHub Actions workflow at `.github/workflows/playwright.yml` that runs on every push and pull request to main or master. Tests execute across four parallel shards. After all shards finish, a second job merges the individual blob reports into a single HTML report and deploys it to GitHub Pages on the `gh-pages` branch.
+The repository includes a GitHub Actions workflow at `.github/workflows/playwright.yml` that runs on every push and pull request to main or master. Tests execute across four parallel shards. After all shards finish, a second job merges the individual blob reports into a single HTML report, generates an Allure report from the combined results, and deploys the Allure report to GitHub Pages on the `gh-pages` branch. The Allure history is preserved across runs, keeping the last 20 reports for trend analysis.
 
-The merged report is also uploaded as a build artifact and retained for 30 days.
+The merged Playwright HTML report is also uploaded as a build artifact and retained for 30 days.

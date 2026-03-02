@@ -5,6 +5,7 @@ services:
     volumes:
       - ./test-results:/work/test-results
       - ./playwright-report:/work/playwright-report
+      - ./allure-results:/work/allure-results
     environment:
       - CI=true
 
@@ -14,6 +15,7 @@ services:
     volumes:
       - ./test-results:/work/test-results
       - ./playwright-report:/work/playwright-report
+      - ./allure-results:/work/allure-results
     environment:
       - CI=true
 
@@ -23,6 +25,7 @@ services:
     volumes:
       - ./test-results:/work/test-results
       - ./playwright-report:/work/playwright-report
+      - ./allure-results:/work/allure-results
     environment:
       - CI=true
 
@@ -32,5 +35,6 @@ services:
     volumes:
       - ./test-results:/work/test-results
       - ./playwright-report:/work/playwright-report
+      - ./allure-results:/work/allure-results
     environment:
       - CI=true
