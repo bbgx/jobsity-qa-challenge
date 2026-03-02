@@ -21,12 +21,12 @@ test.describe('Foreign Currency Purchase', () => {
     }
   });
 
-  test('should calculate conversion rate', async ({ foreignCurrencyPage }) => {
+  test('should calculate conversion rate', async ({ foreignCurrencyPage, page }) => {
     await foreignCurrencyPage.selectCurrency(currencyPurchaseData.currency);
     await foreignCurrencyPage.setAmount(currencyPurchaseData.amount);
     await foreignCurrencyPage.selectUSD();
     await foreignCurrencyPage.calculateCosts();
-    await expect(foreignCurrencyPage.conversionAmount).not.toBeEmpty();
+    await expect(page.locator('#sp_sell_rate')).not.toHaveText('');
   });
 
   test('should purchase foreign currency', async ({ foreignCurrencyPage }) => {

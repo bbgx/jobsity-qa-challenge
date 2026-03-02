@@ -13,7 +13,7 @@ test.describe('Login', () => {
   test('should login with valid credentials', async ({ loginPage, page }) => {
     await loginPage.goto();
     await loginPage.login(validUser.username, validUser.password);
-    await page.goto('/bank/account-summary.html');
+    await page.goto('http://zero.webappsecurity.com/bank/account-summary.html');
     await expect(page).toHaveURL(/account-summary/);
   });
 

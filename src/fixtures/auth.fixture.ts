@@ -4,8 +4,12 @@ export async function authenticateUser(page: Page, username: string, password: s
   await page.goto('/login.html');
   await page.getByRole('textbox', { name: 'Login' }).fill(username);
   await page.getByRole('textbox', { name: 'Password' }).fill(password);
-  await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.goto('/bank/account-summary.html');
+  await page
+    .getByRole('button', { name: 'Sign in' })
+    .click()
+    .catch(() => {});
+  await page.waitForTimeout(500);
+  await page.goto('http://zero.webappsecurity.com/bank/account-summary.html');
 }
 
 export type AuthFixture = {

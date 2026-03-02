@@ -21,15 +21,15 @@ test.describe('Account Activity', () => {
     await expect(accountActivityPage.findButton).toBeVisible();
   });
 
-  test('should find transactions by description', async ({ accountActivityPage }) => {
+  test('should find transactions by description', async ({ accountActivityPage, page }) => {
     await accountActivityPage.switchToFindTransactions();
     await accountActivityPage.findByDescription('ONLINE');
-    await expect(accountActivityPage.transactionsTable).toBeVisible();
+    await expect(page.locator('#filtered_transactions_for_account')).toBeVisible();
   });
 
-  test('should filter transactions by type', async ({ accountActivityPage }) => {
+  test('should filter transactions by type', async ({ accountActivityPage, page }) => {
     await accountActivityPage.switchToFindTransactions();
     await accountActivityPage.findByType('Deposit');
-    await expect(accountActivityPage.transactionsTable).toBeVisible();
+    await expect(page.locator('#filtered_transactions_for_account')).toBeVisible();
   });
 });

@@ -10,9 +10,9 @@ export class NavbarComponent {
   readonly usernameDisplay: Locator;
 
   constructor(private readonly page: Page) {
-    this.homeLink = page.getByRole('strong', { name: 'Home' });
-    this.onlineBankingLink = page.getByRole('strong', { name: 'Online Banking' });
-    this.feedbackLink = page.getByRole('strong', { name: 'Feedback' });
+    this.homeLink = page.locator('#homeMenu');
+    this.onlineBankingLink = page.locator('#onlineBankingMenu');
+    this.feedbackLink = page.locator('#feedback');
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
     this.signinButton = page.getByRole('button', { name: 'Signin' });
     this.settingsLink = page.locator('text=Settings');

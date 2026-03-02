@@ -10,9 +10,9 @@ export class HomePage {
   constructor(private readonly page: Page) {
     this.signinButton = page.getByRole('button', { name: 'Signin' });
     this.searchBox = page.getByRole('textbox', { name: 'Search' });
-    this.onlineBankingLink = page.getByRole('strong', { name: 'Online Banking' });
-    this.feedbackLink = page.getByRole('strong', { name: 'Feedback' });
-    this.homeLink = page.getByRole('strong', { name: 'Home' });
+    this.onlineBankingLink = page.locator('#onlineBankingMenu');
+    this.feedbackLink = page.locator('#feedback');
+    this.homeLink = page.locator('#homeMenu');
   }
 
   async goto() {
