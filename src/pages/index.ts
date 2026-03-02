@@ -3,7 +3,6 @@ export { LoginPage } from './login.page';
 export { ForgotPasswordPage } from './forgot-password.page';
 export { FeedbackPage } from './feedback.page';
 export { SearchResultsPage } from './search-results.page';
-export { NavbarComponent } from './navbar.component';
 export { BankingSidebarComponent } from './banking-sidebar.component';
 export { AccountSummaryPage } from './account-summary.page';
 export { AccountActivityPage } from './account-activity.page';

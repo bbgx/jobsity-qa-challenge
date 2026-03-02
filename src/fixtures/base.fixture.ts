@@ -23,9 +23,6 @@ export const test = base.extend<AllFixtures>({
   searchResultsPage: async ({ page }, use) => {
     await use(createPageFixtures(page).searchResultsPage);
   },
-  navbar: async ({ page }, use) => {
-    await use(createPageFixtures(page).navbar);
-  },
   bankingSidebar: async ({ page }, use) => {
     await use(createPageFixtures(page).bankingSidebar);
   },

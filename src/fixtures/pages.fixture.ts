@@ -5,7 +5,6 @@ import {
   ForgotPasswordPage,
   FeedbackPage,
   SearchResultsPage,
-  NavbarComponent,
   BankingSidebarComponent,
   AccountSummaryPage,
   AccountActivityPage,
@@ -21,7 +20,6 @@ export type PageFixtures = {
   forgotPasswordPage: ForgotPasswordPage;
   feedbackPage: FeedbackPage;
   searchResultsPage: SearchResultsPage;
-  navbar: NavbarComponent;
   bankingSidebar: BankingSidebarComponent;
   accountSummaryPage: AccountSummaryPage;
   accountActivityPage: AccountActivityPage;
@@ -38,7 +36,6 @@ export function createPageFixtures(page: Page): PageFixtures {
     forgotPasswordPage: new ForgotPasswordPage(page),
     feedbackPage: new FeedbackPage(page),
     searchResultsPage: new SearchResultsPage(page),
-    navbar: new NavbarComponent(page),
     bankingSidebar: new BankingSidebarComponent(page),
     accountSummaryPage: new AccountSummaryPage(page),
     accountActivityPage: new AccountActivityPage(page),
