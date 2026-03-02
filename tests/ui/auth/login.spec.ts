@@ -10,10 +10,10 @@ test.describe('Login', () => {
     await expect(loginPage.signinButton).toBeVisible();
   });
 
-  test('should login with valid credentials', async ({ loginPage, page }) => {
+  test('should login with valid credentials', async ({ loginPage, accountSummaryPage, page }) => {
     await loginPage.goto();
     await loginPage.login(validUser.username, validUser.password);
-    await page.goto('/bank/account-summary.html');
+    await accountSummaryPage.goto();
     await expect(page).toHaveURL(/account-summary/);
   });
 
