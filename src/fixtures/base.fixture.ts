@@ -1,6 +1,7 @@
 import { test as base } from '@playwright/test';
 import { type PageFixtures, createPageFixtures } from './pages.fixture';
 import { authenticateUser } from './auth.fixture';
+import { validUser } from '../data';
 
 type AllFixtures = PageFixtures & {
   authenticatedPage: void;
@@ -48,7 +49,7 @@ export const test = base.extend<AllFixtures>({
   },
   authenticatedPage: [
     async ({ page }, use) => {
-      await authenticateUser(page, 'username', 'password');
+      await authenticateUser(page, validUser.username, validUser.password);
       await use();
     },
     { auto: false },
